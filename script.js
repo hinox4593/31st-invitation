@@ -1,1573 +1,866 @@
-/* =========================================================
-   ELEMENT REFERENCES
-========================================================= */
+// ============================================================
+// 31ST INVITATION — COMPLETE SCRIPT
+// ============================================================
 
+document.addEventListener("DOMContentLoaded", () => {
 
-/* Intro */
+  // ==========================================================
+  // DOM REFERENCES
+  // ==========================================================
 
-const intro =
-  document.getElementById("intro");
+  const intro = document.getElementById("intro");
+  const introDuck = document.querySelector(".intro-duck");
+  const duckNormal = document.querySelector(".duck-normal");
+  const duckSerious = document.querySelector(".duck-serious");
 
-const introText =
-  document.getElementById("introText");
+  const introText = document.getElementById("introText");
+  const seriousText = document.getElementById("seriousText");
 
-const seriousText =
-  document.getElementById("seriousText");
+  const mainPage = document.getElementById("mainPage");
+  const addonsPage = document.getElementById("addonsPage");
+  const voicePage = document.getElementById("voicePage");
+  const finalPage = document.getElementById("finalPage");
 
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
 
-/* Page 1 */
+  const addonOptions = document.querySelectorAll(".addon-option");
+  const dengueBtn = document.getElementById("dengueBtn");
+  const selectionStatus = document.getElementById("selectionStatus");
+  const continueBtn = document.getElementById("continueBtn");
 
-const mainPage =
-  document.getElementById("mainPage");
+  const micBtn = document.getElementById("micBtn");
+  const micStatus = document.getElementById("micStatus");
+  const speechResult = document.getElementById("speechResult");
+  const spokenText = document.getElementById("spokenText");
+  const finalizeBtn = document.getElementById("finalizeBtn");
 
-const yesBtn =
-  document.getElementById("yesBtn");
+  const duckCommentator = document.getElementById("duckCommentator");
+  const commentatorDuck = document.querySelector(".commentator-duck");
+  const duckComment = document.getElementById("duckComment");
 
-const noBtn =
-  document.getElementById("noBtn");
+  const duckSpeech = document.querySelector(".duck-speech");
 
+  // ==========================================================
+  // BASIC SAFETY CHECK
+  // ==========================================================
 
-/* Page 2 */
+  console.log("31st Invitation website loaded successfully.");
 
-const addonsPage =
-  document.getElementById("addonsPage");
+  // ==========================================================
+  // DUCK COMMENTATOR
+  // ==========================================================
 
-const addonOptions =
-  document.querySelectorAll(
-    ".addon-option"
-  );
+  function duckSays(message, duration = 3200) {
+    if (!duckCommentator || !duckComment) return;
 
-const dengueBtn =
-  document.getElementById("dengueBtn");
+    duckComment.textContent = message;
 
-const selectionStatus =
-  document.getElementById(
-    "selectionStatus"
-  );
-
-const continueBtn =
-  document.getElementById(
-    "continueBtn"
-  );
-
-
-/* Page 3 */
-
-const voicePage =
-  document.getElementById("voicePage");
-
-const micBtn =
-  document.getElementById("micBtn");
-
-const micStatus =
-  document.getElementById(
-    "micStatus"
-  );
-
-const speechResult =
-  document.getElementById(
-    "speechResult"
-  );
-
-const spokenText =
-  document.getElementById(
-    "spokenText"
-  );
-
-const finalizeBtn =
-  document.getElementById(
-    "finalizeBtn"
-  );
-
-
-/* Page 4 */
-
-const finalPage =
-  document.getElementById(
-    "finalPage"
-  );
-
-
-/* Duck commentator */
-
-const duckCommentator =
-  document.getElementById(
-    "duckCommentator"
-  );
-
-const duckComment =
-  document.getElementById(
-    "duckComment"
-  );
-
-const commentatorDuck =
-  document.querySelector(
-    ".commentator-duck"
-  );
-
-
-/* =========================================================
-   DUCK COMMENTATOR
-========================================================= */
-
-function duckSays(
-  message,
-  duration = 3200
-) {
-
-  if (
-    !duckCommentator ||
-    !duckComment
-  ) {
-    return;
-  }
-
-
-  /*
-    Set message.
-  */
-
-  duckComment.textContent =
-    message;
-
-
-  /*
-    Possible positions around
-    the centre of the screen.
-  */
-
-  const positions = [
-
-    {
-      left: "50%",
-      top: "24%"
-    },
-
-    {
-      left: "32%",
-      top: "38%"
-    },
-
-    {
-      left: "68%",
-      top: "34%"
-    },
-
-    {
-      left: "42%",
-      top: "62%"
-    },
-
-    {
-      left: "60%",
-      top: "58%"
-    },
-
-    {
-      left: "50%",
-      top: "72%"
-    }
-
-  ];
-
-
-  /*
-    Pick a random position.
-  */
-
-  const position =
-    positions[
-      Math.floor(
-        Math.random() *
-        positions.length
-      )
+    const positions = [
+      { left: "50%", top: "24%" },
+      { left: "32%", top: "38%" },
+      { left: "68%", top: "34%" },
+      { left: "42%", top: "62%" },
+      { left: "60%", top: "58%" },
+      { left: "50%", top: "72%" }
     ];
 
+    const position =
+      positions[Math.floor(Math.random() * positions.length)];
 
-  duckCommentator.style.left =
-    position.left;
+    duckCommentator.style.left = position.left;
+    duckCommentator.style.top = position.top;
 
-  duckCommentator.style.top =
-    position.top;
+    duckCommentator.classList.remove("show");
 
+    // Restart animation
+    void duckCommentator.offsetWidth;
 
-  /*
-    Reset animation.
-  */
+    duckCommentator.classList.add("show");
 
-  duckCommentator.classList.remove(
-    "show"
-  );
+    if (commentatorDuck) {
+      commentatorDuck.style.animation = "none";
 
-  void duckCommentator.offsetWidth;
+      void commentatorDuck.offsetWidth;
 
-  duckCommentator.classList.add(
-    "show"
-  );
-
-
-  /*
-    Make the duck react.
-  */
-
-  if (commentatorDuck) {
-
-    commentatorDuck.style.animation =
-      "none";
-
-    void commentatorDuck.offsetWidth;
-
-    commentatorDuck.style.animation =
-      "commentatorDuck 0.7s ease-in-out";
-  }
-
-
-  /*
-    Hide after duration.
-  */
-
-  clearTimeout(
-    window.duckTimeout
-  );
-
-  window.duckTimeout =
-    setTimeout(
-      () => {
-
-        duckCommentator.classList.remove(
-          "show"
-        );
-
-      },
-      duration
-    );
-}
-
-
-/* =========================================================
-   INTRO
-========================================================= */
-
-
-/*
-  First:
-  normal duck says "Hey..."
-*/
-
-setTimeout(
-  () => {
-
-    intro.classList.add(
-      "serious"
-    );
-
-  },
-  1600
-);
-
-
-/*
-  Then reveal Page 1.
-*/
-
-setTimeout(
-  () => {
-
-    intro.classList.add(
-      "hidden"
-    );
-
-    mainPage.classList.add(
-      "show"
-    );
-
-
-    /*
-      Duck immediately starts
-      judging the situation.
-    */
-
-    setTimeout(
-      () => {
-
-        duckSays(
-          "Bro just answer the question."
-        );
-
-      },
-      700
-    );
-
-  },
-  3500
-);
-
-
-/* =========================================================
-   PAGE 1 — NO BUTTON
-========================================================= */
-
-let noEscapeCount = 0;
-
-
-const noMessages = [
-
-  "NO",
-
-  "nope.",
-
-  "nice try.",
-
-  "nah 😭",
-
-  "try again.",
-
-  "you thought.",
-
-  "absolutely not.",
-
-  "bro...",
-
-  "STOP 😭",
-
-  "YOU CANNOT ESCAPE YES"
-
-];
-
-
-/*
-  Move NO button.
-*/
-
-function moveNoButton() {
-
-  if (!noBtn) {
-    return;
-  }
-
-
-  noEscapeCount++;
-
-
-  /*
-    Turn fixed so it can
-    escape anywhere.
-  */
-
-  noBtn.style.position =
-    "fixed";
-
-
-  const padding = 25;
-
-
-  const maxX =
-    window.innerWidth -
-    noBtn.offsetWidth -
-    padding;
-
-
-  const maxY =
-    window.innerHeight -
-    noBtn.offsetHeight -
-    padding;
-
-
-  let x;
-  let y;
-
-
-  const yesRect =
-    yesBtn.getBoundingClientRect();
-
-
-  /*
-    Try to keep NO away
-    from YES.
-  */
-
-  let attempts = 0;
-
-
-  do {
-
-    x =
-      padding +
-      Math.random() *
-      Math.max(
-        0,
-        maxX - padding
-      );
-
-
-    y =
-      padding +
-      Math.random() *
-      Math.max(
-        0,
-        maxY - padding
-      );
-
-
-    attempts++;
-
-
-    const tooClose =
-      x <
-        yesRect.right + 100 &&
-
-      x + noBtn.offsetWidth >
-        yesRect.left - 100 &&
-
-      y <
-        yesRect.bottom + 100 &&
-
-      y + noBtn.offsetHeight >
-        yesRect.top - 100;
-
-
-    if (!tooClose) {
-      break;
+      commentatorDuck.style.animation =
+        "commentatorDuck 0.7s ease-in-out";
     }
 
-  } while (
-    attempts < 30
-  );
+    clearTimeout(window.duckTimeout);
 
+    window.duckTimeout = setTimeout(() => {
+      duckCommentator.classList.remove("show");
+    }, duration);
+  }
 
-  noBtn.style.left =
-    `${x}px`;
+  // ==========================================================
+  // INTRO
+  // ==========================================================
 
-  noBtn.style.top =
-    `${y}px`;
+  setTimeout(() => {
+    if (duckNormal) {
+      duckNormal.style.opacity = "0";
+    }
 
+    if (duckSerious) {
+      duckSerious.style.opacity = "1";
+    }
 
-  /*
-    Change NO text.
-  */
+    if (introText) {
+      introText.style.opacity = "0";
+    }
 
-  const messageIndex =
-    Math.min(
-      noEscapeCount,
+    if (seriousText) {
+      seriousText.style.opacity = "1";
+    }
+  }, 1600);
+
+  setTimeout(() => {
+    if (intro) {
+      intro.classList.add("hide");
+    }
+
+    if (mainPage) {
+      mainPage.classList.add("active");
+    }
+
+    duckSays("Bro just answer the question.", 3500);
+  }, 3500);
+
+  // ==========================================================
+  // NO BUTTON — ESCAPE MODE
+  // ==========================================================
+
+  let noEscapeCount = 0;
+
+  const noMessages = [
+    "NO",
+    "nope.",
+    "nice try.",
+    "nah 😭",
+    "try again.",
+    "you thought.",
+    "absolutely not.",
+    "bro...",
+    "STOP 😭",
+    "YOU CANNOT ESCAPE YES"
+  ];
+
+  function moveNoButton() {
+    if (!noBtn || !yesBtn) return;
+
+    noEscapeCount++;
+
+    // Switch to fixed positioning after first escape
+    noBtn.style.position = "fixed";
+
+    const buttonWidth = noBtn.offsetWidth || 100;
+    const buttonHeight = noBtn.offsetHeight || 50;
+
+    const maxX = Math.max(
+      10,
+      window.innerWidth - buttonWidth - 20
+    );
+
+    const maxY = Math.max(
+      10,
+      window.innerHeight - buttonHeight - 20
+    );
+
+    let x;
+    let y;
+
+    // Try to avoid placing NO directly over YES
+    let attempts = 0;
+
+    do {
+      x = Math.random() * maxX;
+      y = Math.random() * maxY;
+      attempts++;
+
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      const noRect = {
+        left: x,
+        right: x + buttonWidth,
+        top: y,
+        bottom: y + buttonHeight
+      };
+
+      const overlap =
+        noRect.right > yesRect.left - 40 &&
+        noRect.left < yesRect.right + 40 &&
+        noRect.bottom > yesRect.top - 40 &&
+        noRect.top < yesRect.bottom + 40;
+
+      if (!overlap || attempts > 20) {
+        break;
+      }
+
+    } while (true);
+
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+
+    // Change text
+    const messageIndex = Math.min(
+      noEscapeCount - 1,
       noMessages.length - 1
     );
 
+    noBtn.textContent = noMessages[messageIndex];
 
-  noBtn.textContent =
-    noMessages[
-      messageIndex
+    // Duck commentary
+    const duckMessages = [
+      "Why are you running???",
+      "Bro is actually escaping.",
+      "You cannot avoid the question 😭",
+      "JUST CLICK YES.",
+      "Why are we doing this 😭",
+      "The button is trying to escape destiny.",
+      "BRO.",
+      "This is getting ridiculous."
     ];
 
+    duckSays(
+      duckMessages[
+        Math.floor(Math.random() * duckMessages.length)
+      ],
+      3000
+    );
+  }
 
-  /*
-    Duck commentary.
-  */
+  // Mouse enters NO button
+  if (noBtn) {
+    noBtn.addEventListener("mouseenter", () => {
+      moveNoButton();
+    });
 
-  const duckMessages = [
+    // Extra proximity detection
+    document.addEventListener("mousemove", (event) => {
+      const rect = noBtn.getBoundingClientRect();
 
-    "Why are you running???",
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
 
-    "Bro is actually escaping.",
+      const distance = Math.sqrt(
+        Math.pow(event.clientX - centerX, 2) +
+        Math.pow(event.clientY - centerY, 2)
+      );
 
-    "You cannot avoid the question 😭",
+      if (distance < 100) {
+        moveNoButton();
+      }
+    });
 
-    "JUST CLICK YES."
+    // Clicking NO also escapes
+    noBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+  }
 
+  // ==========================================================
+  // YES BUTTON — PROGRESSIVE GROWTH
+  // ==========================================================
+
+  let yesClickCount = 0;
+
+  const yesScales = [
+    1,
+    1.12,
+    1.25,
+    1.4,
+    1.6,
+    1.85,
+    2.15,
+    2.5
   ];
 
+  if (yesBtn) {
+    // Initial scale
+    yesBtn.style.setProperty("--yes-scale", "1");
 
-  duckSays(
-    duckMessages[
-      Math.min(
-        noEscapeCount - 1,
-        duckMessages.length - 1
-      )
-    ]
-  );
-}
-
-
-/* =========================================================
-   NO BUTTON — HOVER
-========================================================= */
-
-if (noBtn) {
-
-  noBtn.addEventListener(
-    "mouseenter",
-    moveNoButton
-  );
-
-
-  /*
-    Mouse proximity escape.
-  */
-
-  document.addEventListener(
-    "mousemove",
-    (event) => {
-
-      if (
-        !mainPage ||
-        !mainPage.classList.contains(
-          "show"
-        )
-      ) {
-        return;
-      }
-
-
-      const rect =
-        noBtn.getBoundingClientRect();
-
-
-      const centerX =
-        rect.left +
-        rect.width / 2;
-
-
-      const centerY =
-        rect.top +
-        rect.height / 2;
-
-
-      const distance =
-        Math.sqrt(
-
-          Math.pow(
-            event.clientX -
-            centerX,
-            2
-          )
-
-          +
-
-          Math.pow(
-            event.clientY -
-            centerY,
-            2
-          )
-
-        );
-
-
-      /*
-        Gets harder to approach
-        after every escape.
-      */
-
-      const threshold =
-        Math.max(
-          45,
-          130 -
-          noEscapeCount * 6
-        );
-
-
-      if (
-        distance <
-        threshold
-      ) {
-
-        moveNoButton();
-
-      }
-
-    }
-  );
-
-
-  /*
-    Clicking NO also escapes.
-  */
-
-  noBtn.addEventListener(
-    "click",
-    (event) => {
-
-      event.preventDefault();
-
-      moveNoButton();
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   PAGE 1 — YES BUTTON
-========================================================= */
-
-let yesClickCount = 0;
-
-
-const yesScales = [
-
-  1,
-
-  1.12,
-
-  1.25,
-
-  1.4,
-
-  1.6,
-
-  1.85,
-
-  2.15,
-
-  2.5
-
-];
-
-
-if (yesBtn) {
-
-  /*
-    Set initial scale.
-  */
-
-  yesBtn.style.setProperty(
-    "--yes-scale",
-    "1"
-  );
-
-
-  yesBtn.addEventListener(
-    "click",
-    () => {
+    yesBtn.addEventListener("click", () => {
 
       yesClickCount++;
 
+      const scaleIndex = Math.min(
+        yesClickCount,
+        yesScales.length - 1
+      );
 
-      const scale =
-        yesScales[
-          Math.min(
-            yesClickCount,
-            yesScales.length - 1
-          )
-        ];
-
-
-      /*
-        IMPORTANT:
-        Use CSS variable rather than
-        directly overwriting transform.
-      */
+      const scale = yesScales[scaleIndex];
 
       yesBtn.style.setProperty(
         "--yes-scale",
         scale
       );
 
-
-      /*
-        Remove NO.
-      */
-
+      // Hide NO once YES is selected
       if (noBtn) {
-
-        noBtn.style.display =
-          "none";
-
+        noBtn.style.display = "none";
       }
 
+      duckSays("LET'S GOOOO.", 3000);
 
-      /*
-        Duck celebrates.
-      */
+      // Move to add-ons page
+      setTimeout(() => {
 
-      duckSays(
-        "LET'S GOOOO.",
-        3000
-      );
-
-
-      /*
-        Move to Page 2.
-      */
-
-      setTimeout(
-        () => {
-
-          mainPage.classList.remove(
-            "show"
-          );
-
-
-          addonsPage.classList.add(
-            "show"
-          );
-
-
-          setTimeout(
-            () => {
-
-              duckSays(
-                "Okay, what are we adding?"
-              );
-
-            },
-            500
-          );
-
-        },
-        700
-      );
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   PAGE 2 — ADDONS
-========================================================= */
-
-const selectedAddons =
-  new Set();
-
-
-const addonMessages = {
-
-  shopping:
-    "🛍️ Shopping added to the mission.",
-
-  lunch:
-    "🍜 Fuel acquired.",
-
-  yap:
-    "🗣️ Warning: mission duration may increase significantly.",
-
-  wander:
-    "🚶 No destination detected. Excellent."
-
-};
-
-
-/*
-  Normal addon buttons.
-*/
-
-addonOptions.forEach(
-  (button) => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        const option =
-          button.dataset.option;
-
-
-        /*
-          Toggle selection.
-        */
-
-        if (
-          selectedAddons.has(
-            option
-          )
-        ) {
-
-          selectedAddons.delete(
-            option
-          );
-
-          button.classList.remove(
-            "selected"
-          );
-
-        } else {
-
-          selectedAddons.add(
-            option
-          );
-
-          button.classList.add(
-            "selected"
-          );
-
-
-          /*
-            Status message.
-          */
-
-          if (
-            addonMessages[option]
-          ) {
-
-            selectionStatus.textContent =
-              addonMessages[option];
-
-          }
-
-
-          /*
-            Duck commentary.
-          */
-
-          if (
-            option === "shopping"
-          ) {
-
-            duckSays(
-              "Valid."
-            );
-
-          }
-
-
-          if (
-            option === "lunch"
-          ) {
-
-            duckSays(
-              "Excellent. Food."
-            );
-
-          }
-
-
-          if (
-            option === "yap"
-          ) {
-
-            duckSays(
-              "Oh no. This could take hours."
-            );
-
-          }
-
-
-          if (
-            option === "wander"
-          ) {
-
-            duckSays(
-              "We have absolutely no plan."
-            );
-
-          }
-
+        if (mainPage) {
+          mainPage.classList.remove("active");
         }
 
-
-        /*
-          Continue state.
-        */
-
-        if (
-          selectedAddons.size > 0
-        ) {
-
-          continueBtn.classList.add(
-            "ready"
-          );
-
-          continueBtn.textContent =
-            "Continue →";
-
-        } else {
-
-          continueBtn.classList.remove(
-            "ready"
-          );
-
-          continueBtn.textContent =
-            "Choose something first";
-
-          selectionStatus.textContent =
-            "Select whatever sounds fun.";
-
+        if (addonsPage) {
+          addonsPage.classList.add("active");
         }
 
-      }
-    );
-
+      }, 700);
+    });
   }
-);
 
+  // ==========================================================
+  // ADD-ONS
+  // ==========================================================
 
-/* =========================================================
-   DENGUE RA PUMKA
-========================================================= */
+  const selectedAddons = new Set();
 
-let dengueActivated =
-  false;
+  const optionMessages = {
+    shopping: "🛍️ Shopping added to the mission.",
+    lunch: "🍜 Fuel acquired.",
+    yap: "🗣️ Warning: mission duration may increase significantly.",
+    wander: "🚶 No destination detected. Excellent."
+  };
 
+  const duckAddonMessages = {
+    shopping: "Valid.",
+    lunch: "Excellent. Food.",
+    yap: "Oh no. This could take hours.",
+    wander: "We have absolutely no plan."
+  };
 
-if (dengueBtn) {
+  addonOptions.forEach((option) => {
 
-  dengueBtn.addEventListener(
-    "click",
-    () => {
+    option.addEventListener("click", () => {
 
-      /*
-        Permanent.
-      */
+      const optionName =
+        option.dataset.option;
 
-      if (
-        dengueActivated
-      ) {
+      if (!optionName) return;
 
-        return;
+      // Toggle selection
+      if (selectedAddons.has(optionName)) {
 
+        selectedAddons.delete(optionName);
+
+        option.classList.remove("selected");
+
+      } else {
+
+        selectedAddons.add(optionName);
+
+        option.classList.add("selected");
+
+        if (optionMessages[optionName]) {
+          selectionStatus.textContent =
+            optionMessages[optionName];
+        }
+
+        if (duckAddonMessages[optionName]) {
+          duckSays(
+            duckAddonMessages[optionName],
+            3000
+          );
+        }
       }
 
+      // Update status if nothing selected
+      if (selectedAddons.size === 0) {
+        selectionStatus.textContent =
+          "Choose at least one thing.";
+      }
+    });
+  });
 
-      dengueActivated =
-        true;
+  // ==========================================================
+  // DENGUE RA PUMKA — CHAOS BUTTON
+  // ==========================================================
 
+  if (dengueBtn) {
 
-      /*
-        Select EVERYTHING.
-      */
+    dengueBtn.addEventListener("click", () => {
 
-      addonOptions.forEach(
-        (button) => {
+      // Add every normal option
+      addonOptions.forEach((option) => {
 
-          const option =
-            button.dataset.option;
+        const optionName =
+          option.dataset.option;
 
-
-          selectedAddons.add(
-            option
-          );
-
-
-          button.classList.add(
-            "selected"
-          );
-
+        if (optionName) {
+          selectedAddons.add(optionName);
         }
-      );
 
+        option.classList.add("selected");
+      });
 
-      /*
-        Activate button.
-      */
-
-      dengueBtn.classList.add(
-        "active"
-      );
-
-
-      dengueBtn.classList.remove(
-        "dengue-wiggle"
-      );
-
-
-      void dengueBtn.offsetWidth;
-
-
-      dengueBtn.classList.add(
-        "dengue-wiggle"
-      );
-
+      // Permanent activation
+      dengueBtn.classList.add("active");
 
       dengueBtn.innerHTML =
         "🐸 ALL OF THE ABOVE 😭 🐸";
 
+      // Trigger the exact wiggle animation
+      dengueBtn.classList.remove("dengue-wiggle");
 
-      /*
-        Status.
-      */
+      void dengueBtn.offsetWidth;
+
+      dengueBtn.classList.add("dengue-wiggle");
 
       selectionStatus.textContent =
         "🐸 DENGUE RA PUMKA ACTIVATED — WE'RE DOING EVERYTHING. 😭";
 
-
-      /*
-        Duck commentary.
-      */
-
+      // Duck commentary
       duckSays(
         "Ohh, you want to do EVERYTHING? So sweet of you.",
-        3800
+        4500
       );
 
+      // Attached duck speech bubble
+      if (duckSpeech) {
+        duckSpeech.innerHTML =
+          "Ohh, you want to do everything?<br>" +
+          "<strong>So sweet of you.</strong> 🐥";
 
-      /*
-        Attached duck speech.
-      */
-
-      const addonDuck =
-        document.querySelector(
-          ".addon-duck"
-        );
-
-
-      if (addonDuck) {
-
-        const existing =
-          addonDuck.querySelector(
-            ".duck-speech"
-          );
-
-
-        if (existing) {
-
-          existing.remove();
-
-        }
-
-
-        const speech =
-          document.createElement(
-            "div"
-          );
-
-
-        speech.className =
-          "duck-speech";
-
-
-        speech.innerHTML =
-          `
-            Ohh, you want to do everything?<br>
-            <strong>So sweet of you.</strong> 🐥
-          `;
-
-
-        addonDuck.appendChild(
-          speech
-        );
-
-
-        addonDuck.classList.add(
-          "duck-commenting"
-        );
-
+        duckSpeech.classList.add("duck-commenting");
       }
 
+      // Chaos mode
+      const addonsCard =
+        document.querySelector(".addons-card");
 
-      /*
-        Chaos mode.
-      */
-
-      if (addonsPage) {
-
-        const card =
-          addonsPage.querySelector(
-            ".addons-card"
-          );
-
-
-        const bear =
-          addonsPage.querySelector(
-            ".addon-bear"
-          );
-
-
-        const cat =
-          addonsPage.querySelector(
-            ".addon-cat"
-          );
-
-
-        if (card) {
-
-          card.classList.remove(
-            "chaos-mode"
-          );
-
-
-          void card.offsetWidth;
-
-
-          card.classList.add(
-            "chaos-mode"
-          );
-
-        }
-
-
-        if (bear) {
-
-          bear.classList.add(
-            "chaos-character"
-          );
-
-        }
-
-
-        if (cat) {
-
-          cat.classList.add(
-            "chaos-character"
-          );
-
-        }
-
+      if (addonsCard) {
+        addonsCard.classList.add("chaos-mode");
       }
 
+      const bear =
+        document.querySelector(".addon-bear");
 
-      /*
-        Continue is now ready.
-      */
+      const cat =
+        document.querySelector(".addon-cat");
 
-      continueBtn.classList.add(
-        "ready"
-      );
+      if (bear) {
+        bear.classList.add("chaos-character");
+      }
 
-      continueBtn.textContent =
-        "Continue →";
+      if (cat) {
+        cat.classList.add("chaos-character");
+      }
+    });
+  }
 
-    }
-  );
+  // ==========================================================
+  // CONTINUE BUTTON
+  // ==========================================================
 
-}
+  if (continueBtn) {
 
+    continueBtn.addEventListener("click", () => {
 
-/* =========================================================
-   PAGE 2 — CONTINUE
-========================================================= */
+      if (selectedAddons.size === 0) {
 
-if (continueBtn) {
+        continueBtn.classList.remove("shake");
 
-  continueBtn.addEventListener(
-    "click",
-    () => {
+        void continueBtn.offsetWidth;
 
-      /*
-        No selection.
-      */
+        continueBtn.classList.add("shake");
 
-      if (
-        selectedAddons.size === 0
-      ) {
-
-        continueBtn.textContent =
+        selectionStatus.textContent =
           "You have to choose at least one thing 😭";
 
-
-        continueBtn.animate(
-
-          [
-            {
-              transform:
-                "translateX(0)"
-            },
-
-            {
-              transform:
-                "translateX(-8px)"
-            },
-
-            {
-              transform:
-                "translateX(8px)"
-            },
-
-            {
-              transform:
-                "translateX(-5px)"
-            },
-
-            {
-              transform:
-                "translateX(5px)"
-            },
-
-            {
-              transform:
-                "translateX(0)"
-            }
-          ],
-
-          {
-            duration:
-              400
-          }
-
+        duckSays(
+          "You have to choose something first 😭",
+          3000
         );
-
 
         return;
       }
 
+      // Move to voice page
+      if (addonsPage) {
+        addonsPage.classList.remove("active");
+      }
 
-      /*
-        Move to voice page.
-      */
-
-      addonsPage.classList.remove(
-        "show"
-      );
-
-
-      voicePage.classList.add(
-        "show"
-      );
-
-
-      setTimeout(
-        () => {
-
-          duckSays(
-            "Say something for the official record."
-          );
-
-        },
-        600
-      );
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   PAGE 3 — SPEECH RECOGNITION
-========================================================= */
-
-let recognition =
-  null;
-
-let speechCaptured =
-  false;
-
-
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
-
-if (SpeechRecognition) {
-
-  recognition =
-    new SpeechRecognition();
-
-
-  recognition.continuous =
-    false;
-
-
-  recognition.interimResults =
-    false;
-
-
-  recognition.lang =
-    "en-US";
-
-
-  /*
-    Recording started.
-  */
-
-  recognition.onstart =
-    () => {
-
-      micBtn.classList.add(
-        "recording"
-      );
-
-
-      micStatus.textContent =
-        "Listening...";
-
+      if (voicePage) {
+        voicePage.classList.add("active");
+      }
 
       duckSays(
-        "Interesting...",
-        2200
+        "Say something for the official record.",
+        4000
       );
+    });
+  }
 
-    };
+  // ==========================================================
+  // MICROPHONE / SPEECH RECOGNITION
+  // ==========================================================
 
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-  /*
-    Result received.
-  */
+  let recognition = null;
+  let speechCaptured = false;
 
-  recognition.onresult =
-    (event) => {
+  if (micBtn) {
 
-      const transcript =
-        event
-          .results[0][0]
-          .transcript;
+    micBtn.addEventListener("click", async () => {
 
-
-      console.log(
-        "Speech received:",
-        transcript
-      );
-
-
-      /*
-        We intentionally use the
-        predetermined funny statement
-        for the official record.
-      */
-
-      setTimeout(
-        () => {
-
-          spokenText.textContent =
-            "I would love to go out with you Adithya~";
-
-
-          speechResult.classList.add(
-            "show"
-          );
-
-
-          speechCaptured =
-            true;
-
-
-          micStatus.textContent =
-            "Statement successfully recorded. ✓";
-
-
-          duckSays(
-            "Statement received. Very important.",
-            3200
-          );
-
-        },
-        700
-      );
-
-    };
-
-
-  /*
-    Recording ended.
-  */
-
-  recognition.onend =
-    () => {
-
-      micBtn.classList.remove(
-        "recording"
-      );
-
-
-      if (!speechCaptured) {
-
-        micStatus.textContent =
-          "Processing extremely important information...";
-
-      }
-
-    };
-
-
-  /*
-    Recognition error.
-  */
-
-  recognition.onerror =
-    (event) => {
-
-      console.log(
-        "Speech recognition error:",
-        event.error
-      );
-
-
-      micBtn.classList.remove(
-        "recording"
-      );
-
-
-      micStatus.textContent =
-        "Couldn't hear that. The microphone is being dramatic. 😭";
-
-    };
-
-}
-
-
-/* =========================================================
-   MICROPHONE BUTTON
-========================================================= */
-
-if (micBtn) {
-
-  micBtn.addEventListener(
-    "click",
-    () => {
-
-      /*
-        Already captured.
-      */
-
-      if (speechCaptured) {
-
+      // Prevent multiple simultaneous recordings
+      if (micBtn.classList.contains("recording")) {
         return;
-
       }
 
+      // ------------------------------------------------------
+      // CHECK MICROPHONE SUPPORT
+      // ------------------------------------------------------
 
-      /*
-        Browser supports
-        SpeechRecognition.
-      */
-
-      if (recognition) {
-
-        try {
-
-          recognition.start();
-
-        } catch (error) {
-
-          console.log(
-            "Recognition already active."
-          );
-
-        }
-
-      } else {
-
-        /*
-          Fallback for browsers
-          without SpeechRecognition.
-        */
-
-        spokenText.textContent =
-          "I would love to go out with you Adithya~";
-
-
-        speechResult.classList.add(
-          "show"
-        );
-
-
-        speechCaptured =
-          true;
-
+      if (
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+      ) {
 
         micStatus.textContent =
-          "Statement successfully recorded. ✓";
-
+          "Your browser doesn't support microphone access here. 😭";
 
         duckSays(
-          "Statement received. Very important."
+          "Bro's browser doesn't know how microphones work. 😭",
+          3500
         );
 
+        return;
       }
 
-    }
-  );
+      // ------------------------------------------------------
+      // CHECK SPEECH RECOGNITION SUPPORT
+      // ------------------------------------------------------
 
-}
+      if (!SpeechRecognition) {
 
+        micStatus.textContent =
+          "Speech recognition isn't supported by this browser.";
 
-/* =========================================================
-   PAGE 3 — FINALIZE
-========================================================= */
+        duckSays(
+          "The microphone exists, but your browser is being dramatic.",
+          3500
+        );
 
-if (finalizeBtn) {
+        return;
+      }
 
-  finalizeBtn.addEventListener(
-    "click",
-    () => {
+      try {
 
-      /*
-        No statement yet.
-      */
+        // ----------------------------------------------------
+        // EXPLICITLY REQUEST MICROPHONE PERMISSION
+        // ----------------------------------------------------
+
+        const stream =
+          await navigator.mediaDevices.getUserMedia({
+            audio: true
+          });
+
+        console.log(
+          "Microphone permission granted."
+        );
+
+        // We only needed the stream to trigger permission.
+        // SpeechRecognition will handle the actual listening.
+        stream
+          .getTracks()
+          .forEach((track) => track.stop());
+
+        // ----------------------------------------------------
+        // RECORDING UI
+        // ----------------------------------------------------
+
+        micBtn.classList.add("recording");
+
+        micBtn.textContent = "🔴";
+
+        micStatus.textContent =
+          "Listening... say something for the official record.";
+
+        speechResult.classList.remove("show");
+
+        spokenText.textContent = "";
+
+        speechCaptured = false;
+
+        duckSays(
+          "Interesting... I'm listening. 👀",
+          3500
+        );
+
+        // ----------------------------------------------------
+        // CREATE SPEECH RECOGNITION
+        // ----------------------------------------------------
+
+        recognition =
+          new SpeechRecognition();
+
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = "en-US";
+
+        // ----------------------------------------------------
+        // RECOGNITION START
+        // ----------------------------------------------------
+
+        recognition.onstart = () => {
+
+          console.log(
+            "Speech recognition started."
+          );
+
+          micStatus.textContent =
+            "Listening... say something for the official record.";
+        };
+
+        // ----------------------------------------------------
+        // SPEECH RESULT
+        // ----------------------------------------------------
+
+        recognition.onresult = (event) => {
+
+          const transcript =
+            event.results[0][0].transcript;
+
+          console.log(
+            "Actual speech:",
+            transcript
+          );
+
+          speechCaptured = true;
+
+          // --------------------------------------------------
+          // PREDETERMINED UI RESPONSE
+          // --------------------------------------------------
+
+          setTimeout(() => {
+
+            spokenText.textContent =
+              "I would love to go out with you Adithya~";
+
+            speechResult.classList.add("show");
+
+            micStatus.textContent =
+              "Statement successfully recorded. ✓";
+
+            micBtn.classList.remove(
+              "recording"
+            );
+
+            micBtn.textContent = "🎙️";
+
+            duckSays(
+              "Statement received. Very important.",
+              3500
+            );
+
+          }, 700);
+        };
+
+        // ----------------------------------------------------
+        // RECOGNITION ERROR
+        // ----------------------------------------------------
+
+        recognition.onerror = (event) => {
+
+          console.log(
+            "Speech recognition error:",
+            event.error
+          );
+
+          micBtn.classList.remove(
+            "recording"
+          );
+
+          micBtn.textContent = "🎙️";
+
+          if (
+            event.error === "not-allowed"
+          ) {
+
+            micStatus.textContent =
+              "Microphone permission was denied. Please allow it and try again.";
+
+            duckSays(
+              "BRO YOU HAVE TO LET ME HEAR YOU 😭",
+              4000
+            );
+
+          } else if (
+            event.error === "no-speech"
+          ) {
+
+            micStatus.textContent =
+              "I didn't hear anything. Try again.";
+
+            duckSays(
+              "I heard absolutely nothing. 😭",
+              3000
+            );
+
+          } else {
+
+            micStatus.textContent =
+              "The microphone is being dramatic. Try again. 😭";
+
+            duckSays(
+              "The microphone has chosen violence.",
+              3000
+            );
+          }
+        };
+
+        // ----------------------------------------------------
+        // RECOGNITION END
+        // ----------------------------------------------------
+
+        recognition.onend = () => {
+
+          micBtn.classList.remove(
+            "recording"
+          );
+
+          micBtn.textContent = "🎙️";
+
+          if (!speechCaptured) {
+
+            micStatus.textContent =
+              "Recording ended. Try again if needed.";
+          }
+        };
+
+        // ----------------------------------------------------
+        // START RECOGNITION
+        // ----------------------------------------------------
+
+        recognition.start();
+
+      } catch (error) {
+
+        console.error(
+          "Microphone permission error:",
+          error
+        );
+
+        micBtn.classList.remove(
+          "recording"
+        );
+
+        micBtn.textContent = "🎙️";
+
+        // ----------------------------------------------------
+        // PERMISSION DENIED
+        // ----------------------------------------------------
+
+        if (
+          error.name === "NotAllowedError"
+        ) {
+
+          micStatus.textContent =
+            "Microphone permission was denied. Allow microphone access and try again.";
+
+          duckSays(
+            "You denied the microphone 😭",
+            3500
+          );
+
+        // ----------------------------------------------------
+        // NO MICROPHONE
+        // ----------------------------------------------------
+
+        } else if (
+          error.name === "NotFoundError"
+        ) {
+
+          micStatus.textContent =
+            "No microphone was found on this device.";
+
+          duckSays(
+            "Where did the microphone go bro 😭",
+            3500
+          );
+
+        // ----------------------------------------------------
+        // OTHER ERROR
+        // ----------------------------------------------------
+
+        } else {
+
+          micStatus.textContent =
+            "Couldn't access the microphone. Please try again.";
+
+          duckSays(
+            "Something went wrong with the microphone. 😭",
+            3500
+          );
+        }
+      }
+    });
+  }
+
+  // ==========================================================
+  // FINALIZE MISSION
+  // ==========================================================
+
+  if (finalizeBtn) {
+
+    finalizeBtn.addEventListener("click", () => {
 
       if (!speechCaptured) {
+
+        finalizeBtn.classList.remove("shake");
+
+        void finalizeBtn.offsetWidth;
+
+        finalizeBtn.classList.add("shake");
 
         micStatus.textContent =
           "You forgot to submit your extremely important statement 😭";
 
-
-        micBtn.animate(
-
-          [
-            {
-              transform:
-                "translateX(0)"
-            },
-
-            {
-              transform:
-                "translateX(-8px)"
-            },
-
-            {
-              transform:
-                "translateX(8px)"
-            },
-
-            {
-              transform:
-                "translateX(-5px)"
-            },
-
-            {
-              transform:
-                "translateX(5px)"
-            },
-
-            {
-              transform:
-                "translateX(0)"
-            }
-          ],
-
-          {
-            duration:
-              400
-          }
-
+        duckSays(
+          "Bro. You forgot the statement. 😭",
+          3500
         );
 
-
         return;
-
       }
 
+      // ------------------------------------------------------
+      // SHOW FINAL PAGE
+      // ------------------------------------------------------
 
-      /*
-        Move to final page.
-      */
+      if (voicePage) {
+        voicePage.classList.remove("active");
+      }
 
-      voicePage.classList.remove(
-        "show"
+      if (finalPage) {
+        finalPage.classList.add("active");
+      }
+
+      duckSays(
+        "MISSION SUCCESSFUL.",
+        4500
       );
 
-
-      finalPage.classList.add(
-        "show"
+      // Optional final celebration
+      document.body.classList.add(
+        "mission-complete"
       );
+    });
+  }
 
-
-      /*
-        Final duck announcement.
-      */
-
-      setTimeout(
-        () => {
-
-          duckSays(
-            "MISSION SUCCESSFUL.",
-            3500
-          );
-
-        },
-        700
-      );
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   DEBUG
-========================================================= */
-
-console.log(
-  "31st Invitation website loaded successfully."
-);
+});
