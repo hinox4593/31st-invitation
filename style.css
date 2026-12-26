@@ -1946,3 +1946,53 @@ button:focus-visible {
     font-size: 1.1rem;
   }
 }
+/* =========================================================
+   FAKE MICROPHONE RECORDING ANIMATION
+   ========================================================= */
+
+.mic-btn.recording {
+    animation: fakeMicPulse 0.9s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.mic-btn.fake-recording {
+    box-shadow:
+        0 0 0 8px rgba(255, 80, 100, 0.15),
+        0 0 30px rgba(255, 80, 100, 0.35);
+}
+
+.recording-status {
+    animation: recordingTextPulse 1s ease-in-out infinite;
+}
+
+@keyframes fakeMicPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+@keyframes recordingTextPulse {
+
+    0% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.55;
+    }
+
+}
