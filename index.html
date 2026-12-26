@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Operation 31st 🎬</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+<body>
+
+  <!-- =====================================================
+       INTRO
+  ====================================================== -->
+
+  <div id="intro">
+
+    <div class="intro-duck">
+
+      <div class="duck-normal">
+        🐥
+      </div>
+
+      <div class="duck-serious">
+        🐥
+      </div>
+
+    </div>
+
+    <div id="introText">
+      Hey...
+    </div>
+
+    <div id="seriousText">
+      I have something serious<br>
+      to ask you.
+    </div>
+
+    <div class="dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       PAGE 1 — MAIN QUESTION
+  ====================================================== -->
+
+  <main
+    id="mainPage"
+    class="page"
+  >
+
+    <!-- Decorative characters -->
+
+    <div class="character cat">
+      🐱
+    </div>
+
+    <div class="character duck">
+      🐥
+    </div>
+
+    <div class="character teddy-corner">
+      🧸
+    </div>
+
+
+    <section class="question-card">
+
+      <div class="tiny-label">
+        🚨 IMPORTANT ANNOUNCEMENT 🚨
+      </div>
+
+      <h1>
+        Are you free<br>
+        on <span>31st?</span>
+      </h1>
+
+      <p>
+        I have a very serious question.
+      </p>
+
+      <div class="movie-line">
+        🎬 Movie? 🍿
+      </div>
+
+      <div class="button-row">
+
+        <button
+          id="yesBtn"
+          class="yes-btn"
+        >
+          YES
+        </button>
+
+        <button
+          id="noBtn"
+          class="no-btn"
+        >
+          NO
+        </button>
+
+      </div>
+
+      <div class="tiny-note">
+        choose wisely.
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       PAGE 2 — ADDONS
+  ====================================================== -->
+
+  <main
+    id="addonsPage"
+    class="addons-page"
+  >
+
+    <!-- Decorative characters -->
+
+    <div class="addon-bear">
+      🧸
+    </div>
+
+    <div class="addon-cat">
+      🐱
+    </div>
+
+    <div class="addon-duck">
+      🐥
+    </div>
+
+
+    <section class="addons-card">
+
+      <div class="approval-label">
+        🎉 OPERATION 31ST APPROVED 🎉
+      </div>
+
+      <h2>
+        Okayyy...
+      </h2>
+
+      <p class="addons-subtitle">
+        But your mission isn't over yet.
+      </p>
+
+      <h3>
+        What else shall we add to the plan?
+      </h3>
+
+
+      <div class="addon-grid">
+
+        <button
+          class="addon-option"
+          data-option="shopping"
+        >
+          🛍️ Shopping
+        </button>
+
+        <button
+          class="addon-option"
+          data-option="lunch"
+        >
+          🍜 Lunch
+        </button>
+
+        <button
+          class="addon-option"
+          data-option="yap"
+        >
+          🗣️ Yap Session
+        </button>
+
+        <button
+          class="addon-option"
+          data-option="wander"
+        >
+          🚶 Random Wandering
+        </button>
+
+      </div>
+
+
+      <button
+        id="dengueBtn"
+        class="dengue-option"
+      >
+        🐸 DENGUE RA PUMKA 🐸
+      </button>
+
+
+      <div
+        id="selectionStatus"
+        class="selection-status"
+      >
+        Select whatever sounds fun.
+      </div>
+
+
+      <button
+        id="continueBtn"
+        class="continue-btn"
+      >
+        Choose something first
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       PAGE 3 — VOICE CHECKPOINT
+  ====================================================== -->
+
+  <main
+    id="voicePage"
+    class="voice-page"
+  >
+
+    <!-- Decorative characters -->
+
+    <div class="voice-character voice-teddy">
+      🧸
+    </div>
+
+    <div class="voice-character voice-cat">
+      🐱
+    </div>
+
+    <div class="voice-character voice-duck">
+      🐥
+    </div>
+
+
+    <section class="voice-card">
+
+      <div class="voice-label">
+        🎙️ FINAL CHECKPOINT
+      </div>
+
+      <h2>
+        One last thing...
+      </h2>
+
+      <p class="voice-subtitle">
+        Before we finalize the mission,<br>
+        say a few words for the official record.
+      </p>
+
+
+      <div class="mic-container">
+
+        <button
+          id="micBtn"
+          class="mic-btn"
+        >
+          🎙️
+        </button>
+
+        <div
+          id="micStatus"
+          class="mic-status"
+        >
+          Click the microphone when you're ready.
+        </div>
+
+      </div>
+
+
+      <div
+        id="speechResult"
+        class="speech-result"
+      >
+
+        <span class="result-label">
+          OFFICIAL RECORD
+        </span>
+
+        <p id="spokenText"></p>
+
+      </div>
+
+
+      <button
+        id="finalizeBtn"
+        class="finalize-btn"
+      >
+        Finalize Mission →
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       PAGE 4 — FINAL TICKET
+  ====================================================== -->
+
+  <main
+    id="finalPage"
+    class="final-page"
+  >
+
+    <!-- Confetti -->
+
+    <div class="confetti confetti-1">
+      🎉
+    </div>
+
+    <div class="confetti confetti-2">
+      🍿
+    </div>
+
+    <div class="confetti confetti-3">
+      🎬
+    </div>
+
+    <div class="confetti confetti-4">
+      ⭐
+    </div>
+
+    <div class="confetti confetti-5">
+      🐥
+    </div>
+
+
+    <section class="ticket">
+
+      <div class="ticket-top">
+
+        <div class="ticket-label">
+          🎬 OFFICIAL MISSION TICKET
+        </div>
+
+        <div class="ticket-number">
+          #31-DEC
+        </div>
+
+      </div>
+
+
+      <div class="ticket-main">
+
+        <div class="ticket-character">
+          🧸
+        </div>
+
+
+        <h1>
+          31st
+          <span>
+            CONFIRMED.
+          </span>
+        </h1>
+
+
+        <p class="ticket-subtitle">
+          The mission has officially been approved.
+        </p>
+
+
+        <div class="ticket-divider">
+          <span>✦</span>
+          <span>✦</span>
+          <span>✦</span>
+        </div>
+
+
+        <div class="mission-details">
+
+          <div class="detail">
+
+            <span class="detail-icon">
+              🎬
+            </span>
+
+            <div>
+              <small>
+                MAIN EVENT
+              </small>
+
+              <strong>
+                Movie
+              </strong>
+            </div>
+
+          </div>
+
+
+          <div class="detail">
+
+            <span class="detail-icon">
+              📅
+            </span>
+
+            <div>
+              <small>
+                DATE
+              </small>
+
+              <strong>
+                31st
+              </strong>
+            </div>
+
+          </div>
+
+
+          <div class="detail">
+
+            <span class="detail-icon">
+              🍿
+            </span>
+
+            <div>
+              <small>
+                MISSION STATUS
+              </small>
+
+              <strong>
+                Approved
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="final-message">
+
+          <span>
+            🐥
+          </span>
+
+          <p>
+            Okay then.<br>
+            <strong>
+              See you on the 31st.
+            </strong>
+          </p>
+
+          <span>
+            🧸
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="ticket-bottom">
+
+        <div class="barcode">
+
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+        <div class="ticket-stamp">
+          APPROVED ✓
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <div class="final-duck">
+      🐥
+    </div>
+
+    <div class="final-cat">
+      🐱
+    </div>
+
+  </main>
+
+
+  <!-- =====================================================
+       DUCK COMMENTATOR
+  ====================================================== -->
+
+  <div
+    id="duckCommentator"
+    class="duck-commentator"
+  >
+
+    <div class="commentator-duck">
+      🐥
+    </div>
+
+    <div class="commentator-bubble">
+      <span id="duckComment"></span>
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
