@@ -1,6 +1,10 @@
 /* =========================================================
    31ST INVITATION
-   COMPLETE STYLE SHEET
+   FINAL CSS
+   ========================================================= */
+
+/* =========================================================
+   RESET
    ========================================================= */
 
 * {
@@ -28,37 +32,19 @@ body {
   overflow-x: hidden;
 }
 
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
 button {
   font-family: inherit;
   cursor: pointer;
 }
 
-button:focus-visible {
-  outline: 4px solid #6ca6ff;
-  outline-offset: 4px;
-}
-
-/* =========================================================
-   GLOBAL
-   ========================================================= */
-
-.page,
-.addons-page,
-.voice-page,
-.final-page {
-  min-height: 100vh;
-  width: 100%;
-
-  position: relative;
-
-  align-items: center;
-  justify-content: center;
-
-  padding: 40px 20px;
-}
-
 .page {
   display: none;
+  min-height: 100vh;
+  width: 100%;
 }
 
 .page.active {
@@ -73,7 +59,10 @@ button:focus-visible {
   position: fixed;
   inset: 0;
 
-  z-index: 9999;
+  width: 100%;
+  height: 100vh;
+
+  background: #f8efd9;
 
   display: flex;
   flex-direction: column;
@@ -81,9 +70,7 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
 
-  background: #f8efd9;
-
-  opacity: 1;
+  z-index: 9999;
 
   transition:
     opacity 0.8s ease,
@@ -99,130 +86,69 @@ button:focus-visible {
 .intro-duck {
   position: relative;
 
-  width: 180px;
-  height: 180px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
-  margin-bottom: 15px;
+  width: 180px;
+  height: 130px;
+
+  margin-bottom: 20px;
 }
 
 .duck-normal,
 .duck-serious {
   position: absolute;
 
-  font-size: 110px;
-
-  line-height: 1;
-
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
-}
-
-.duck-normal {
-  opacity: 1;
-
-  animation:
-    introDuckBounce
-    1.1s
-    ease-in-out
-    infinite;
-}
-
-.duck-serious {
-  opacity: 0;
-
-  transform: scale(0.6) rotate(-10deg);
-}
-
-.intro-duck.serious .duck-normal {
-  opacity: 0;
-
-  transform: scale(0.6);
-}
-
-.intro-duck.serious .duck-serious {
-  opacity: 1;
-
-  transform: scale(1) rotate(0deg);
-}
-
-@keyframes introDuckBounce {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(-14px) rotate(-3deg);
-  }
-}
-
-#introText {
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 900;
-
-  text-align: center;
-
-  animation:
-    introTextAppear
-    0.8s
-    ease
-    both;
-}
-
-#seriousText {
-  position: absolute;
-
-  max-width: 700px;
-
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.15;
-
-  font-weight: 900;
-
-  text-align: center;
-
-  opacity: 0;
-
-  transform: translateY(20px);
+  font-size: 92px;
 
   transition:
     opacity 0.6s ease,
     transform 0.6s ease;
 }
 
-#intro.serious-state #introText {
-  opacity: 0;
-}
-
-#intro.serious-state #seriousText {
+.duck-normal {
   opacity: 1;
-
-  transform: translateY(0);
+  animation: introDuckBounce 1.2s ease-in-out infinite;
 }
 
-@keyframes introTextAppear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
+.duck-serious {
+  opacity: 0;
+  transform: scale(0.7);
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+#introText,
+#seriousText {
+  text-align: center;
+
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+
+  line-height: 1.15;
+
+  color: #292929;
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+#seriousText {
+  position: absolute;
+
+  opacity: 0;
+
+  transform: translateY(20px);
+
+  max-width: 800px;
 }
 
 .dots {
   display: flex;
 
-  gap: 8px;
+  gap: 9px;
 
-  margin-top: 30px;
+  margin-top: 40px;
 }
 
 .dots span {
@@ -233,11 +159,7 @@ button:focus-visible {
 
   background: #292929;
 
-  animation:
-    dotBounce
-    1.1s
-    infinite
-    ease-in-out;
+  animation: dotBounce 1.2s infinite;
 }
 
 .dots span:nth-child(2) {
@@ -248,15 +170,31 @@ button:focus-visible {
   animation-delay: 0.3s;
 }
 
-@keyframes dotBounce {
+/* =========================================================
+   INTRO ANIMATIONS
+   ========================================================= */
+
+@keyframes introDuckBounce {
+
   0%,
-  60%,
   100% {
     transform: translateY(0);
   }
 
-  30% {
-    transform: translateY(-9px);
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes dotBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
   }
 }
 
@@ -265,138 +203,124 @@ button:focus-visible {
    ========================================================= */
 
 #mainPage {
-  min-height: 100vh;
-
   position: relative;
 
-  overflow: hidden;
+  align-items: center;
+  justify-content: center;
 
-  background: #f8efd9;
+  min-height: 100vh;
+
+  padding: 50px 25px;
+
+  overflow: hidden;
 }
 
 .question-card {
   position: relative;
 
-  z-index: 10;
+  width: min(720px, 90vw);
 
-  width: min(650px, 90vw);
+  padding: 60px 50px;
 
-  padding: 55px 45px 45px;
-
-  background: #fffdf7;
+  background: #fffdf6;
 
   border: 5px solid #292929;
-  border-radius: 34px;
+
+  border-radius: 38px;
 
   box-shadow:
     12px 14px 0 #292929;
 
   text-align: center;
 
-  animation:
-    cardAppear
-    0.8s
-    ease
-    both;
-}
+  z-index: 5;
 
-@keyframes cardAppear {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(0.94);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  animation: cardAppear 0.8s ease forwards;
 }
 
 .tiny-label {
   display: inline-block;
 
-  padding: 10px 18px;
+  padding: 10px 20px;
 
   margin-bottom: 25px;
 
-  border: 3px solid #292929;
-  border-radius: 999px;
+  background: #ffd96a;
 
-  background: #ffd86b;
+  border: 4px solid #292929;
 
-  font-size: 0.9rem;
+  border-radius: 30px;
+
+  font-size: 1rem;
   font-weight: 900;
 
-  box-shadow: 4px 5px 0 #292929;
+  box-shadow:
+    5px 5px 0 #292929;
 }
 
 .question-card h1 {
-  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
 
-  line-height: 0.98;
+  line-height: 1.05;
 
-  font-weight: 900;
-
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .question-card h1 span {
-  color: #e48a52;
+  color: #e59c35;
 }
 
-.question-card > p {
+.question-card p {
   font-size: 1.2rem;
 
   font-weight: 700;
-
-  margin-bottom: 24px;
 }
 
-.movie-question {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+.movie-line {
+  font-size: 2rem !important;
 
-  font-weight: 900;
+  margin: 30px 0;
 
-  margin-bottom: 35px;
+  font-weight: 900 !important;
 }
 
-.button-row {
+/* =========================================================
+   MAIN BUTTONS
+   ========================================================= */
+
+.main-buttons {
   display: flex;
 
   align-items: center;
   justify-content: center;
 
-  gap: 24px;
+  gap: 22px;
 
-  min-height: 100px;
+  margin-top: 25px;
 
-  position: relative;
+  min-height: 90px;
 }
 
 .yes-btn,
 .no-btn {
+  min-width: 150px;
+
+  padding: 16px 30px;
+
   border: 4px solid #292929;
 
   border-radius: 18px;
 
-  font-size: 1.25rem;
-
+  font-size: 1.2rem;
   font-weight: 900;
 
-  padding: 15px 30px;
-
-  box-shadow: 6px 7px 0 #292929;
+  box-shadow:
+    6px 7px 0 #292929;
 
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
-
-/* =========================================================
-   YES BUTTON
-   IMPORTANT:
-   --yes-scale is controlled by JS
-   ========================================================= */
 
 .yes-btn {
   --yes-scale: 1;
@@ -405,40 +329,23 @@ button:focus-visible {
 
   transform: scale(var(--yes-scale));
 
-  position: relative;
-
-  z-index: 20;
+  transform-origin: center;
 }
 
 .yes-btn:hover {
-  transform: scale(calc(var(--yes-scale) * 1.08));
+  transform:
+    scale(calc(var(--yes-scale) * 1.08));
 
   box-shadow:
-    8px 9px 0 #292929;
+    4px 5px 0 #292929;
 }
-
-.yes-btn:active {
-  transform: scale(calc(var(--yes-scale) * 0.96));
-
-  box-shadow:
-    3px 4px 0 #292929;
-}
-
-/* =========================================================
-   NO BUTTON
-   ========================================================= */
 
 .no-btn {
-  background: #ffb6b6;
+  background: #ffb4b4;
 
   position: relative;
 
-  z-index: 15;
-
-  transition:
-    left 0.15s ease,
-    top 0.15s ease,
-    transform 0.15s ease;
+  z-index: 20;
 }
 
 .no-btn:hover {
@@ -446,13 +353,9 @@ button:focus-visible {
 }
 
 .tiny-note {
-  display: block;
-
   margin-top: 25px;
 
-  font-size: 0.8rem;
-
-  font-weight: 700;
+  font-size: 0.9rem;
 
   opacity: 0.65;
 }
@@ -464,75 +367,45 @@ button:focus-visible {
 .character {
   position: absolute;
 
-  z-index: 5;
+  z-index: 3;
 
   user-select: none;
 
-  pointer-events: none;
-
   font-size: 90px;
 
-  line-height: 1;
+  animation:
+    characterFloat
+    3s
+    ease-in-out
+    infinite;
 }
 
 .character.cat {
-  left: 8%;
-
-  top: 15%;
-
-  animation:
-    characterFloat
-    3.5s
-    ease-in-out
-    infinite;
+  top: 8%;
+  right: 8%;
 }
 
 .character.duck {
-  right: 8%;
-
-  top: 20%;
-
-  animation:
-    characterFloat
-    3.1s
-    ease-in-out
-    infinite
-    reverse;
+  bottom: 7%;
+  left: 8%;
 }
 
 .character.teddy-corner {
-  left: 7%;
+  top: 10%;
+  left: 8%;
 
-  bottom: 8%;
-
-  font-size: 100px;
-
-  animation:
-    teddyFloat
-    4s
-    ease-in-out
-    infinite;
+  animation-delay: 0.8s;
 }
 
 @keyframes characterFloat {
+
   0%,
   100% {
     transform: translateY(0) rotate(-2deg);
   }
 
   50% {
-    transform: translateY(-18px) rotate(3deg);
-  }
-}
-
-@keyframes teddyFloat {
-  0%,
-  100% {
-    transform: translateY(0) rotate(2deg);
-  }
-
-  50% {
-    transform: translateY(-13px) rotate(-3deg);
+    transform: translateY(-14px) rotate(2deg);
   }
 }
 
@@ -543,26 +416,25 @@ button:focus-visible {
 .duck-commentator {
   position: fixed;
 
-  z-index: 5000;
-
   left: 50%;
   top: 25%;
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.8);
 
   display: flex;
 
   align-items: center;
+  justify-content: center;
 
-  gap: 12px;
-
-  max-width: min(600px, 90vw);
-
-  pointer-events: none;
+  gap: 15px;
 
   opacity: 0;
 
-  transform:
-    translate(-50%, -50%)
-    scale(0.7);
+  pointer-events: none;
+
+  z-index: 9000;
 
   transition:
     opacity 0.25s ease;
@@ -572,49 +444,54 @@ button:focus-visible {
   opacity: 1;
 
   animation:
-    commentatorPop
-    0.55s
-    cubic-bezier(.2, .8, .2, 1)
-    both;
+    commentatorAppear
+    0.5s
+    ease forwards;
 }
 
 .commentator-duck {
-  font-size: 75px;
+  font-size: 70px;
 
-  line-height: 1;
+  flex-shrink: 0;
 
-  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.15));
+  filter:
+    drop-shadow(
+      4px 5px 0 rgba(41, 41, 41, 0.2)
+    );
 }
 
 .commentator-bubble {
   max-width: 430px;
 
-  padding: 18px 24px;
+  padding: 18px 25px;
 
-  background: #fffdf7;
+  background: #fffdf6;
 
   border: 4px solid #292929;
 
-  border-radius: 22px;
+  border-radius: 25px;
 
   box-shadow:
     7px 8px 0 #292929;
 
   font-size: 1.35rem;
 
+  font-weight: 900;
+
   line-height: 1.25;
 
-  font-weight: 900;
+  text-align: center;
 }
 
-@keyframes commentatorPop {
+@keyframes commentatorAppear {
+
   0% {
     opacity: 0;
 
     transform:
       translate(-50%, -50%)
-      scale(0.65)
-      rotate(-4deg);
+      scale(0.7)
+      rotate(-5deg);
   }
 
   70% {
@@ -637,36 +514,47 @@ button:focus-visible {
 }
 
 @keyframes commentatorDuck {
-  0%,
-  100% {
+
+  0% {
     transform: rotate(0deg) translateY(0);
   }
 
   25% {
-    transform: rotate(-10deg) translateY(-7px);
+    transform: rotate(-10deg) translateY(-8px);
   }
 
   50% {
-    transform: rotate(10deg) translateY(-11px);
+    transform: rotate(10deg) translateY(-12px);
   }
 
   75% {
-    transform: rotate(-6deg) translateY(-5px);
+    transform: rotate(-7deg) translateY(-5px);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
   }
 }
 
 /* =========================================================
-   PAGE 2 — ADDONS
+   PAGE 2 - ADDONS
    ========================================================= */
 
 .addons-page {
-  display: none;
-
   position: relative;
 
-  overflow: hidden;
+  display: none;
 
-  background: #f8efd9;
+  min-height: 100vh;
+
+  width: 100%;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 25px;
+
+  overflow: hidden;
 }
 
 .addons-page.active {
@@ -676,156 +564,93 @@ button:focus-visible {
 .addons-card {
   position: relative;
 
-  z-index: 20;
+  width: min(1000px, 92vw);
 
-  width: min(720px, 92vw);
+  padding: 55px 45px;
 
-  padding: 45px 40px;
-
-  background: #fffdf7;
+  background: #fffdf6;
 
   border: 5px solid #292929;
-  border-radius: 34px;
+
+  border-radius: 38px;
 
   box-shadow:
     12px 14px 0 #292929;
 
   text-align: center;
 
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.addons-card.chaos-mode {
-  animation:
-    chaosCard
-    0.8s
-    ease-in-out
-    infinite;
-}
-
-@keyframes chaosCard {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(-0.7deg);
-  }
-
-  75% {
-    transform: rotate(0.7deg);
-  }
+  z-index: 5;
 }
 
 .approval-label {
   display: inline-block;
 
-  padding: 10px 17px;
+  padding: 12px 24px;
 
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 
   background: #b9df9f;
 
-  border: 3px solid #292929;
-  border-radius: 999px;
+  border: 4px solid #292929;
 
-  box-shadow: 4px 5px 0 #292929;
-
-  font-size: 0.9rem;
+  border-radius: 30px;
 
   font-weight: 900;
+
+  box-shadow:
+    5px 5px 0 #292929;
 }
 
 .addons-card h2 {
-  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
 
   margin-bottom: 8px;
 }
 
-.addons-subtitle {
-  font-size: 1.05rem;
+.addons-card > p {
+  font-size: 1.1rem;
 
   font-weight: 700;
 
-  opacity: 0.75;
-
-  margin-bottom: 25px;
+  margin-bottom: 35px;
 }
 
 .addons-card h3 {
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
 
   margin-bottom: 25px;
 }
 
-.addon-options {
-  display: grid;
+/* =========================================================
+   ADDON OPTIONS
+   ========================================================= */
 
-  grid-template-columns: repeat(2, 1fr);
+.addon-options {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
 
   gap: 15px;
 
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .addon-option {
-  min-height: 70px;
+  padding: 18px 28px;
 
-  padding: 14px 18px;
-
-  background: #fff;
+  background: #ffd96a;
 
   border: 4px solid #292929;
 
-  border-radius: 18px;
-
-  box-shadow: 5px 6px 0 #292929;
-
-  font-size: 1rem;
-
-  font-weight: 900;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.addon-option:hover {
-  transform: translateY(-4px);
+  border-radius: 20px;
 
   box-shadow:
-    5px 10px 0 #292929;
-}
+    6px 7px 0 #292929;
 
-.addon-option.selected {
-  background: #c7e9b3;
-
-  transform: translateY(2px);
-
-  box-shadow:
-    3px 3px 0 #292929;
-}
-
-.dengue-option {
-  width: 100%;
-
-  margin-top: 12px;
-
-  padding: 17px 20px;
-
-  background: #ffd86b;
-
-  border: 4px solid #292929;
-
-  border-radius: 18px;
-
-  box-shadow: 6px 7px 0 #292929;
-
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 
   font-weight: 900;
 
@@ -834,128 +659,60 @@ button:focus-visible {
     background 0.2s ease;
 }
 
-.dengue-option:hover {
-  transform: translateY(-3px) rotate(-1deg);
+.addon-option:hover {
+  transform:
+    translateY(-5px);
 }
 
-.dengue-option.activated {
-  background: #ffbd69;
+.addon-option.selected {
+  background: #b9df9f;
+
+  transform:
+    translateY(3px);
+
+  box-shadow:
+    3px 4px 0 #292929;
 }
 
-.selection-status {
-  min-height: 35px;
+/* =========================================================
+   DENGUE BUTTON
+   ========================================================= */
 
-  margin: 20px 0 15px;
+.dengue-option {
+  width: 100%;
 
-  font-size: 0.95rem;
+  margin-top: 5px;
 
-  font-weight: 900;
-}
+  padding: 20px;
 
-.continue-btn {
-  padding: 15px 30px;
+  background: #ffd36b;
 
-  background: #292929;
+  border: 5px solid #292929;
 
-  color: white;
+  border-radius: 25px;
 
-  border: 4px solid #292929;
+  box-shadow:
+    7px 8px 0 #292929;
 
-  border-radius: 17px;
-
-  box-shadow: 6px 7px 0 #e2a64d;
-
-  font-size: 1.1rem;
+  font-size: 1.25rem;
 
   font-weight: 900;
 
   transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
+    transform 0.2s ease;
 }
 
-.continue-btn:not(:disabled):hover {
-  transform: translateY(-4px);
+.dengue-option:hover {
+  transform:
+    scale(1.02);
 }
 
-.continue-btn:disabled {
-  opacity: 0.45;
-
-  cursor: not-allowed;
-}
-
-/* =========================================================
-   ADDON CHARACTERS
-   ========================================================= */
-
-.addon-bear,
-.addon-cat,
-.addon-duck {
-  position: absolute;
-
-  z-index: 5;
-
-  font-size: 85px;
-
-  pointer-events: none;
-}
-
-.addon-bear {
-  left: 7%;
-  top: 12%;
-
-  animation:
-    characterFloat
-    3.7s
-    ease-in-out
-    infinite;
-}
-
-.addon-cat {
-  right: 7%;
-  top: 15%;
-
-  animation:
-    characterFloat
-    3.2s
-    ease-in-out
-    infinite
-    reverse;
-}
-
-.addon-duck {
-  left: 11%;
-  bottom: 8%;
-
-  animation:
-    characterFloat
-    3.4s
-    ease-in-out
-    infinite;
-}
-
-.chaos-character {
-  animation:
-    chaosCharacter
-    0.7s
-    ease-in-out
-    infinite !important;
-}
-
-@keyframes chaosCharacter {
-  0%,
-  100% {
-    transform: rotate(-4deg) translateY(0);
-  }
-
-  50% {
-    transform: rotate(4deg) translateY(-14px);
-  }
+.dengue-option.active {
+  background: #ffd36b;
 }
 
 /* =========================================================
-   DENGUE WIGGLE
-   KEEP THIS ANIMATION
+   REQUIRED DENGUE WIGGLE
    ========================================================= */
 
 .dengue-wiggle {
@@ -966,8 +723,11 @@ button:focus-visible {
 }
 
 @keyframes dengueTextWiggle {
+
   0% {
-    transform: rotate(0deg) scale(1);
+    transform:
+      rotate(0deg)
+      scale(1);
   }
 
   10% {
@@ -1040,86 +800,197 @@ button:focus-visible {
 }
 
 /* =========================================================
-   DUCK SPEECH ON PAGE 2
+   SELECTION STATUS
+   ========================================================= */
+
+#selectionStatus {
+  margin-top: 25px;
+
+  min-height: 28px;
+
+  font-size: 1rem;
+
+  font-weight: 900;
+}
+
+/* =========================================================
+   CONTINUE BUTTON
+   ========================================================= */
+
+#continueBtn {
+  margin-top: 25px;
+
+  padding: 17px 34px;
+
+  background: #292929;
+
+  color: white;
+
+  border: 4px solid #292929;
+
+  border-radius: 18px;
+
+  box-shadow:
+    6px 7px 0 #e4a638;
+
+  font-size: 1.1rem;
+
+  font-weight: 900;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+#continueBtn:hover:not(:disabled) {
+  transform:
+    translateY(-4px);
+}
+
+#continueBtn:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   PAGE 2 DUCK SPEECH
    ========================================================= */
 
 .duck-speech {
   position: absolute;
 
-  z-index: 50;
+  left: 50%;
+  top: 48%;
 
-  right: 9%;
-  bottom: 18%;
+  transform:
+    translate(-50%, -50%);
 
-  max-width: 300px;
+  max-width: 450px;
 
-  padding: 15px 20px;
+  padding: 18px 25px;
 
-  background: #fffdf7;
+  background: #fffdf6;
 
   border: 4px solid #292929;
 
-  border-radius: 20px;
+  border-radius: 25px;
 
-  box-shadow: 6px 7px 0 #292929;
+  box-shadow:
+    7px 8px 0 #292929;
 
-  font-size: 1rem;
+  font-size: 1.15rem;
 
   font-weight: 900;
 
+  line-height: 1.25;
+
   opacity: 0;
 
-  transform: scale(0.8);
-
   pointer-events: none;
+
+  z-index: 100;
+
+  transition:
+    opacity 0.3s ease;
 }
 
-.duck-commenting {
+.duck-speech.duck-commenting {
+  opacity: 1;
+}
+
+.addon-bear,
+.addon-cat,
+.addon-duck {
+  position: absolute;
+
+  z-index: 2;
+
+  font-size: 80px;
+
   animation:
-    speechPop
-    0.6s
-    ease
-    both;
+    characterFloat
+    3s
+    ease-in-out
+    infinite;
 }
 
-@keyframes speechPop {
-  0% {
-    opacity: 0;
+.addon-bear {
+  top: 8%;
+  left: 7%;
+}
 
+.addon-cat {
+  top: 10%;
+  right: 7%;
+}
+
+.addon-duck {
+  bottom: 7%;
+  left: 8%;
+}
+
+.chaos-character {
+  animation:
+    chaosBounce
+    0.6s
+    ease-in-out
+    infinite alternate;
+}
+
+@keyframes chaosBounce {
+
+  from {
     transform:
-      scale(0.7)
-      rotate(-3deg);
+      rotate(-8deg)
+      translateY(0);
   }
 
-  70% {
-    opacity: 1;
-
+  to {
     transform:
-      scale(1.08)
-      rotate(2deg);
+      rotate(8deg)
+      translateY(-12px);
+  }
+}
+
+.chaos-mode {
+  animation:
+    cardChaos
+    0.8s
+    ease-in-out
+    infinite alternate;
+}
+
+@keyframes cardChaos {
+
+  from {
+    transform: rotate(-0.3deg);
   }
 
-  100% {
-    opacity: 1;
-
-    transform:
-      scale(1)
-      rotate(0deg);
+  to {
+    transform: rotate(0.3deg);
   }
 }
 
 /* =========================================================
-   PAGE 3 — VOICE
+   PAGE 3 - VOICE
    ========================================================= */
 
 .voice-page {
-  display: none;
-
   position: relative;
 
-  overflow: hidden;
+  display: none;
 
-  background: #f8efd9;
+  min-height: 100vh;
+
+  width: 100%;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 25px;
+
+  overflow: hidden;
 }
 
 .voice-page.active {
@@ -1129,200 +1000,197 @@ button:focus-visible {
 .voice-card {
   position: relative;
 
-  z-index: 20;
+  width: min(700px, 92vw);
 
-  width: min(690px, 92vw);
+  padding: 55px 45px;
 
-  min-height: 600px;
-
-  padding: 50px 45px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: center;
-
-  background: #fffdf7;
+  background: #fffdf6;
 
   border: 5px solid #292929;
 
-  border-radius: 35px;
+  border-radius: 38px;
 
   box-shadow:
     12px 14px 0 #292929;
 
   text-align: center;
 
-  animation:
-    cardAppear
-    0.7s
-    ease
-    both;
+  z-index: 5;
 }
 
 .voice-label {
   display: inline-block;
 
-  padding: 10px 18px;
+  padding: 12px 22px;
 
   margin-bottom: 25px;
 
-  background: #ffd86b;
+  background: #ffd96a;
 
-  border: 3px solid #292929;
+  border: 4px solid #292929;
 
-  border-radius: 999px;
-
-  box-shadow: 4px 5px 0 #292929;
+  border-radius: 30px;
 
   font-weight: 900;
 
-  font-size: 0.9rem;
+  box-shadow:
+    5px 5px 0 #292929;
 }
 
 .voice-card h2 {
-  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-size: clamp(2.5rem, 6vw, 4rem);
 
   margin-bottom: 20px;
-
-  line-height: 1;
 }
 
 .voice-card > p {
-  font-size: 1.15rem;
-
-  line-height: 1.5;
+  font-size: 1.1rem;
 
   font-weight: 700;
 
-  margin-bottom: 35px;
+  line-height: 1.5;
 }
 
-.mic-btn {
-  width: 105px;
-  height: 105px;
+/* =========================================================
+   MICROPHONE
+   ========================================================= */
+
+#micBtn {
+  width: 110px;
+  height: 110px;
+
+  margin: 40px auto 25px;
 
   display: flex;
 
   align-items: center;
   justify-content: center;
 
-  background: #ff8c91;
+  border-radius: 50%;
 
   border: 5px solid #292929;
 
-  border-radius: 50%;
+  background: #ff7777;
 
-  box-shadow: 7px 8px 0 #292929;
+  box-shadow:
+    8px 9px 0 #292929;
 
-  font-size: 2.8rem;
+  font-size: 3rem;
 
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
     background 0.2s ease;
 }
 
-.mic-btn:hover {
-  transform: translateY(-5px) scale(1.05);
-
-  box-shadow:
-    7px 12px 0 #292929;
+#micBtn:hover {
+  transform:
+    scale(1.06);
 }
 
-.mic-btn:active {
-  transform: translateY(2px);
-
-  box-shadow:
-    3px 4px 0 #292929;
-}
-
-.mic-btn.recording {
-  background: #ff666d;
+#micBtn.recording {
+  background: #ff5f6d;
 
   animation:
     micPulse
-    1s
+    0.8s
     ease-in-out
     infinite;
 }
 
+#micBtn.finished {
+  background: #b9df9f;
+
+  animation: none;
+}
+
 @keyframes micPulse {
+
   0%,
   100% {
     transform: scale(1);
+    box-shadow:
+      8px 9px 0 #292929;
   }
 
   50% {
     transform: scale(1.12);
+
+    box-shadow:
+      8px 9px 0 #292929,
+      0 0 0 18px rgba(255, 95, 109, 0.15),
+      0 0 0 35px rgba(255, 95, 109, 0.08);
   }
 }
 
-.mic-status {
+/* =========================================================
+   MIC STATUS
+   ========================================================= */
+
+#micStatus {
   min-height: 30px;
 
-  margin-top: 25px;
-
-  font-size: 1rem;
+  margin-bottom: 20px;
 
   font-weight: 900;
+
+  font-size: 1rem;
 }
 
-.speech-result {
-  width: 100%;
+/* =========================================================
+   SPEECH RESULT
+   ========================================================= */
 
-  margin-top: 20px;
+#speechResult {
+  max-width: 550px;
 
-  padding: 20px;
+  margin: 20px auto;
 
-  background: #f7f1df;
+  padding: 20px 25px;
+
+  background: #fff8dd;
 
   border: 4px solid #292929;
 
   border-radius: 20px;
 
-  box-shadow: 5px 6px 0 #292929;
+  box-shadow:
+    5px 6px 0 #292929;
 
   opacity: 0;
 
-  transform: translateY(10px);
+  transform:
+    translateY(15px)
+    scale(0.95);
 
   transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
+    opacity 0.5s ease,
+    transform 0.5s ease;
 }
 
-.speech-result.show {
+#speechResult.show {
   opacity: 1;
 
-  transform: translateY(0);
+  transform:
+    translateY(0)
+    scale(1);
 }
 
-.speech-result p {
-  font-size: 0.85rem;
-
-  font-weight: 900;
-
-  margin-bottom: 8px;
-
-  opacity: 0.65;
-}
-
-#spokenText {
-  font-size: 1.15rem;
+#speechResult p {
+  font-size: 1.2rem;
 
   font-weight: 900;
 
   line-height: 1.4;
 }
 
-.finalize-btn {
-  margin-top: 30px;
+/* =========================================================
+   FINALIZE
+   ========================================================= */
 
-  padding: 15px 28px;
+#finalizeBtn {
+  margin-top: 25px;
+
+  padding: 17px 30px;
 
   background: #292929;
 
@@ -1330,89 +1198,107 @@ button:focus-visible {
 
   border: 4px solid #292929;
 
-  border-radius: 17px;
+  border-radius: 18px;
 
-  box-shadow: 6px 7px 0 #e2a64d;
+  box-shadow:
+    6px 7px 0 #e4a638;
 
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 
   font-weight: 900;
 
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.2s ease;
 }
 
-.finalize-btn:hover {
-  transform: translateY(-4px);
-
-  box-shadow:
-    6px 11px 0 #e2a64d;
+#finalizeBtn:hover {
+  transform:
+    translateY(-4px);
 }
 
-.finalize-btn:active {
-  transform: translateY(2px);
-
-  box-shadow:
-    3px 4px 0 #e2a64d;
+.shake {
+  animation:
+    shakeButton
+    0.5s
+    ease-in-out;
 }
+
+@keyframes shakeButton {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-8px);
+  }
+
+  40% {
+    transform: translateX(8px);
+  }
+
+  60% {
+    transform: translateX(-7px);
+  }
+
+  80% {
+    transform: translateX(7px);
+  }
+}
+
+/* =========================================================
+   PAGE 3 CHARACTERS
+   ========================================================= */
 
 .voice-character {
   position: absolute;
 
-  z-index: 5;
+  z-index: 2;
 
-  font-size: 90px;
-
-  pointer-events: none;
-}
-
-.voice-teddy {
-  left: 9%;
-  top: 20%;
+  font-size: 80px;
 
   animation:
     characterFloat
-    3.8s
+    3s
     ease-in-out
     infinite;
+}
+
+.voice-teddy {
+  left: 8%;
+  top: 20%;
 }
 
 .voice-cat {
   right: 8%;
-  top: 25%;
-
-  animation:
-    characterFloat
-    3.2s
-    ease-in-out
-    infinite
-    reverse;
+  top: 22%;
 }
 
 .voice-duck {
-  left: 15%;
+  left: 13%;
   bottom: 10%;
-
-  animation:
-    characterFloat
-    3.5s
-    ease-in-out
-    infinite;
 }
 
 /* =========================================================
-   PAGE 4 — FINAL TICKET
+   PAGE 4 - FINAL
    ========================================================= */
 
 .final-page {
-  display: none;
-
   position: relative;
 
-  overflow: hidden;
+  display: none;
 
-  background: #f8efd9;
+  min-height: 100vh;
+
+  width: 100%;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 25px;
+
+  overflow: hidden;
 }
 
 .final-page.active {
@@ -1422,68 +1308,47 @@ button:focus-visible {
 .ticket {
   position: relative;
 
-  z-index: 20;
+  width: min(850px, 92vw);
 
-  width: min(800px, 92vw);
-
-  background: #fffdf7;
+  background: #fffdf6;
 
   border: 5px solid #292929;
 
-  border-radius: 28px;
+  border-radius: 30px;
 
   box-shadow:
-    13px 15px 0 #292929;
+    12px 14px 0 #292929;
 
   overflow: hidden;
+
+  z-index: 5;
 
   animation:
     ticketAppear
     0.8s
-    cubic-bezier(.2,.8,.2,1)
-    both;
-}
-
-@keyframes ticketAppear {
-  from {
-    opacity: 0;
-
-    transform:
-      translateY(40px)
-      scale(0.9)
-      rotate(-2deg);
-  }
-
-  to {
-    opacity: 1;
-
-    transform:
-      translateY(0)
-      scale(1)
-      rotate(0deg);
-  }
+    ease forwards;
 }
 
 .ticket-top {
-  padding: 25px 30px;
+  padding: 30px;
 
-  background: #ffd86b;
+  background: #ffd96a;
 
-  border-bottom: 4px dashed #292929;
+  border-bottom: 5px dashed #292929;
 
   text-align: center;
 }
 
 .ticket-label {
-  font-size: 0.95rem;
+  font-size: 1rem;
 
   font-weight: 900;
 
-  letter-spacing: 0.08em;
+  letter-spacing: 1px;
 }
 
 .ticket-number {
-  margin-top: 7px;
+  margin-top: 8px;
 
   font-size: 1.2rem;
 
@@ -1491,107 +1356,87 @@ button:focus-visible {
 }
 
 .ticket-main {
-  padding: 45px 45px 40px;
+  padding: 45px;
 
   text-align: center;
 }
 
 .ticket-character {
-  font-size: 90px;
+  font-size: 85px;
 
-  margin-bottom: 10px;
-
-  animation:
-    characterFloat
-    2.8s
-    ease-in-out
-    infinite;
+  margin-bottom: 15px;
 }
 
 .ticket-main h1 {
-  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-size: clamp(3rem, 7vw, 6rem);
 
-  line-height: 0.95;
+  line-height: 1;
 
   margin-bottom: 18px;
 }
 
 .ticket-main h1 span {
-  color: #e48a52;
+  color: #e59c35;
 }
 
-.ticket-subtitle {
+.ticket-main > p {
   font-size: 1.15rem;
 
   font-weight: 700;
-
-  margin-bottom: 30px;
 }
 
 .ticket-divider {
+  width: 80%;
+
   height: 4px;
 
-  background:
-    repeating-linear-gradient(
-      to right,
-      #292929 0,
-      #292929 15px,
-      transparent 15px,
-      transparent 25px
-    );
+  margin: 30px auto;
 
-  margin: 25px 0;
+  background: #292929;
+
+  border-radius: 5px;
 }
 
 .mission-details {
   display: grid;
 
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns:
+    repeat(3, 1fr);
 
-  gap: 15px;
+  gap: 20px;
 
-  margin-top: 25px;
+  margin: 25px 0;
 }
 
-.mission-detail {
-  padding: 18px 12px;
+.mission-item {
+  padding: 18px;
 
-  background: #f7f1df;
+  border: 4px solid #292929;
 
-  border: 3px solid #292929;
+  border-radius: 18px;
 
-  border-radius: 16px;
+  background: #fff8dd;
 }
 
-.mission-detail .detail-icon {
+.mission-item .label {
   display: block;
 
-  font-size: 1.7rem;
+  margin-bottom: 8px;
 
-  margin-bottom: 7px;
-}
-
-.mission-detail .detail-title {
-  display: block;
-
-  font-size: 0.7rem;
+  font-size: 0.8rem;
 
   font-weight: 900;
 
-  opacity: 0.6;
-
-  margin-bottom: 4px;
+  opacity: 0.65;
 }
 
-.mission-detail .detail-value {
-  display: block;
-
-  font-size: 1rem;
-
-  font-weight: 900;
+.mission-item strong {
+  font-size: 1.1rem;
 }
 
 .final-message {
+  margin-top: 30px;
+
   display: flex;
 
   align-items: center;
@@ -1599,58 +1444,41 @@ button:focus-visible {
 
   gap: 20px;
 
-  margin-top: 35px;
+  font-size: 1.2rem;
 
-  font-size: 1.1rem;
-
-  line-height: 1.4;
+  font-weight: 700;
 }
 
 .final-message span {
-  font-size: 45px;
-}
-
-.final-message strong {
-  font-size: 1.35rem;
+  font-size: 55px;
 }
 
 .barcode {
-  height: 65px;
-
-  margin-top: 30px;
-
-  padding: 0 25px;
-
   display: flex;
 
-  align-items: stretch;
   justify-content: center;
 
   gap: 4px;
 
-  overflow: hidden;
+  margin-top: 35px;
+
+  height: 55px;
 }
 
 .barcode span {
   display: block;
 
-  height: 100%;
-
-  width: 4px;
+  width: 5px;
 
   background: #292929;
 }
 
 .barcode span:nth-child(2n) {
-  width: 8px;
-}
-
-.barcode span:nth-child(3n) {
   width: 2px;
 }
 
-.barcode span:nth-child(5n) {
-  width: 6px;
+.barcode span:nth-child(3n) {
+  width: 8px;
 }
 
 .ticket-stamp {
@@ -1659,194 +1487,83 @@ button:focus-visible {
   right: 25px;
   bottom: 25px;
 
-  padding: 10px 15px;
+  padding: 10px 18px;
 
-  border: 4px solid #4f9f55;
+  border: 4px solid #292929;
 
-  color: #4f9f55;
+  border-radius: 12px;
 
-  border-radius: 8px;
-
-  font-size: 0.85rem;
+  background: #b9df9f;
 
   font-weight: 900;
 
-  transform: rotate(-8deg);
+  transform:
+    rotate(-7deg);
 }
 
 .final-duck,
 .final-cat {
   position: absolute;
 
-  z-index: 5;
+  z-index: 2;
 
-  font-size: 100px;
+  font-size: 90px;
 
-  pointer-events: none;
+  animation:
+    characterFloat
+    3s
+    ease-in-out
+    infinite;
 }
 
 .final-duck {
-  left: 7%;
-  top: 18%;
-
-  animation:
-    characterFloat
-    3.1s
-    ease-in-out
-    infinite;
+  left: 8%;
+  bottom: 10%;
 }
 
 .final-cat {
-  right: 7%;
-  bottom: 12%;
-
-  animation:
-    characterFloat
-    3.6s
-    ease-in-out
-    infinite
-    reverse;
+  right: 8%;
+  top: 12%;
 }
 
-/* =========================================================
-   CONFETTI
-   ========================================================= */
+@keyframes ticketAppear {
 
-.confetti {
-  position: absolute;
+  from {
+    opacity: 0;
 
-  inset: 0;
+    transform:
+      translateY(30px)
+      scale(0.95);
+  }
 
-  z-index: 1;
+  to {
+    opacity: 1;
 
-  pointer-events: none;
-
-  overflow: hidden;
-}
-
-.confetti span {
-  position: absolute;
-
-  font-size: 25px;
-
-  animation:
-    confettiFall
-    5s
-    linear
-    infinite;
-}
-
-.confetti span:nth-child(1) {
-  left: 10%;
-  top: -10%;
-
-  animation-delay: 0s;
-}
-
-.confetti span:nth-child(2) {
-  left: 25%;
-  top: -15%;
-
-  animation-delay: 0.7s;
-}
-
-.confetti span:nth-child(3) {
-  left: 45%;
-  top: -12%;
-
-  animation-delay: 1.3s;
-}
-
-.confetti span:nth-child(4) {
-  left: 65%;
-  top: -20%;
-
-  animation-delay: 0.3s;
-}
-
-.confetti span:nth-child(5) {
-  left: 82%;
-  top: -10%;
-
-  animation-delay: 1s;
-}
-
-.confetti span:nth-child(6) {
-  left: 92%;
-  top: -15%;
-
-  animation-delay: 1.8s;
-}
-
-@keyframes confettiFall {
-  0% {
     transform:
       translateY(0)
-      rotate(0deg);
-    opacity: 0;
-  }
-
-  10% {
-    opacity: 1;
-  }
-
-  100% {
-    transform:
-      translateY(110vh)
-      rotate(720deg);
-    opacity: 0;
+      scale(1);
   }
 }
 
 /* =========================================================
-   SHAKE ANIMATION
+   MOBILE
    ========================================================= */
 
-.shake {
-  animation:
-    shakeElement
-    0.5s
-    ease-in-out;
-}
+@media (max-width: 700px) {
 
-@keyframes shakeElement {
-  0%,
-  100% {
-    transform: translateX(0);
+  #mainPage,
+  .addons-page,
+  .voice-page,
+  .final-page {
+    padding:
+      30px 15px;
   }
 
-  20% {
-    transform: translateX(-10px);
-  }
-
-  40% {
-    transform: translateX(10px);
-  }
-
-  60% {
-    transform: translateX(-8px);
-  }
-
-  80% {
-    transform: translateX(8px);
-  }
-}
-
-/* =========================================================
-   UTILITY
-   ========================================================= */
-
-.hidden {
-  display: none !important;
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 800px) {
-  .question-card {
-    padding: 40px 25px 35px;
+  .question-card,
+  .addons-card,
+  .voice-card {
+    padding:
+      40px 22px;
   }
 
   .character,
@@ -1856,143 +1573,70 @@ button:focus-visible {
   .voice-character,
   .final-duck,
   .final-cat {
-    font-size: 60px;
+    font-size: 55px;
+  }
+
+  .question-card h1 {
+    font-size: 2.8rem;
   }
 
   .addon-options {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .addon-option {
+    width: 100%;
   }
 
   .mission-details {
     grid-template-columns: 1fr;
   }
 
-  .voice-card {
-    min-height: 560px;
-
-    padding:
-      40px
-      25px;
-  }
-
   .ticket-main {
-    padding:
-      35px
-      25px;
-    padding-bottom: 80px;
+    padding: 30px 20px;
   }
 
-  .ticket-stamp {
-    right: 50%;
-
-    transform:
-      translateX(50%)
-      rotate(-8deg);
+  .ticket-main h1 {
+    font-size: 3rem;
   }
 
   .duck-commentator {
-    max-width: 90vw;
+    width: 90vw;
+
+    flex-direction: column;
+
+    gap: 5px;
+  }
+
+  .commentator-bubble {
+    max-width: 85vw;
+
+    font-size: 1.05rem;
   }
 
   .commentator-duck {
     font-size: 55px;
   }
 
-  .commentator-bubble {
-    font-size: 1.05rem;
-
-    padding: 14px 17px;
+  .duck-speech {
+    max-width: 80vw;
   }
 }
 
-@media (max-width: 500px) {
-  .question-card h1 {
-    font-size: 2.7rem;
-  }
-
-  .button-row {
-    gap: 12px;
-  }
-
-  .yes-btn,
-  .no-btn {
-    padding:
-      13px
-      20px;
-
-    font-size: 1rem;
-  }
-
-  .voice-card h2 {
-    font-size: 2.5rem;
-  }
-
-  .mic-btn {
-    width: 90px;
-    height: 90px;
-
-    font-size: 2.3rem;
-  }
-
-  .final-message {
-    gap: 10px;
-  }
-
-  .final-message span {
-    font-size: 35px;
-  }
-
-  .final-message strong {
-    font-size: 1.1rem;
-  }
-}
 /* =========================================================
-   FAKE MICROPHONE RECORDING ANIMATION
+   ACCESSIBILITY / REDUCED MOTION
    ========================================================= */
 
-.mic-btn.recording {
-    animation: fakeMicPulse 0.9s ease-in-out infinite;
-    transform-origin: center;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.mic-btn.fake-recording {
-    box-shadow:
-        0 0 0 8px rgba(255, 80, 100, 0.15),
-        0 0 30px rgba(255, 80, 100, 0.35);
-}
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
 
-.recording-status {
-    animation: recordingTextPulse 1s ease-in-out infinite;
-}
+    scroll-behavior: auto !important;
 
-@keyframes fakeMicPulse {
-
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.12);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-
-}
-
-@keyframes recordingTextPulse {
-
-    0% {
-        opacity: 0.55;
-    }
-
-    50% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0.55;
-    }
-
+    transition-duration: 0.01ms !important;
+  }
 }
